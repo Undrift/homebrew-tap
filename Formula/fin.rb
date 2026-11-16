@@ -1,8 +1,8 @@
 class Fin < Formula
   desc "Ledgerly finance CLI for ledger management, statements, and audits"
   homepage "https://github.com/Undrift/homebrew-tap"
-  url "https://github.com/Undrift/homebrew-tap/releases/download/fin-v0.1.0/fin-0.1.0.tar.gz"
-  sha256 "3350c2eb326c890d254f419983faf714c8fff9ec0ee8304140f9a23a43bfcca8"
+  url "https://github.com/Undrift/homebrew-tap/releases/download/fin-v0.2.0/fin-0.2.0.tar.gz"
+  sha256 "758b5e40474d80e809b9279d6e022c9c37f712031ced77ea4a491524b19a207c"
 
   depends_on "node"
 
@@ -13,16 +13,16 @@ class Fin < Formula
 
   def caveats
     <<~EOS
-      Set FIN_ENV_FILE to your Ledgerly credentials file, or place it at
-      ~/.config/fin/env (NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY).
-      Keep it private: chmod 600 ~/.config/fin/env
-      Then run: fin login --app-url https://YOUR_LEDGERLY_APP
+      Sign in once, approving this machine in your browser:
+        fin login --app-url https://YOUR_LEDGERLY_APP
+      fin keeps only the token the app issues it (~/.config/fin); the app
+      runs every command. Scripts can set FIN_APP_URL and FIN_TOKEN instead.
       Backups default to the current directory's backups/ folder.
     EOS
   end
 
   test do
-    assert_match "fin 0.1.0", shell_output("#{bin}/fin --version")
+    assert_match "fin 0.2.0", shell_output("#{bin}/fin --version")
     assert_match "Usage: fin", shell_output("#{bin}/fin --help")
     (testpath/"empty-backup").mkpath
     assert_match "no manifest.json", shell_output("#{bin}/fin backup verify #{testpath}/empty-backup 2>&1", 1)
