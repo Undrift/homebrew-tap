@@ -1,8 +1,8 @@
 class Fin < Formula
   desc "Ledgerly finance CLI for ledger management, statements, and audits"
   homepage "https://github.com/Undrift/homebrew-tap"
-  url "https://github.com/Undrift/homebrew-tap/releases/download/fin-v0.5.5/fin-0.5.5.tar.gz"
-  sha256 "0872a1150d2ffced9564f02beb0d3b340d3d297f903e8de2ceb84c34111c1fd6"
+  url "https://github.com/Undrift/homebrew-tap/releases/download/fin-v0.5.6/fin-0.5.6.tar.gz"
+  sha256 "873089a452dbb903292a682c44bc116ab0dd6600b48aee561f0469dfc7d5759e"
 
   depends_on "node"
 
@@ -22,7 +22,7 @@ class Fin < Formula
   end
 
   test do
-    assert_match "fin 0.5.5", shell_output("#{bin}/fin --version")
+    assert_match "fin 0.5.6", shell_output("#{bin}/fin --version")
     assert_match "Usage: fin", shell_output("#{bin}/fin --help")
     (testpath/"empty-backup").mkpath
     assert_match "no manifest.json", shell_output("#{bin}/fin backup verify #{testpath}/empty-backup 2>&1", 1)
